@@ -1,48 +1,68 @@
-# vue3+ts_consult
+# 診療系統｜Vue 3 + TypeScript
 
-This template should help get you started developing with Vue 3 in Vite.
+以 Vue 3、TypeScript 與 Vite 製作的行動版診療系統前端，涵蓋線上問診、家庭檔案、處方與藥品訂單流程。
 
-## Recommended IDE Setup
+## 功能介紹
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- 手機號碼登入與個人中心
+- 即時問診、選擇科室與病情描述
+- 問診室與問診紀錄查詢
+- 家庭檔案與地址管理
+- 處方查詢、藥品訂單與物流資訊
+- 付款流程與結果頁面
+- 健康百科與消息通知
 
-## Recommended Browser Setup
+## 技術架構
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+| 技術 | 用途 |
+| --- | --- |
+| Vue 3、TypeScript | 頁面與型別管理 |
+| Vite | 開發與建置 |
+| Vue Router、Pinia | 路由與狀態管理 |
+| Vant、Sass | 行動版介面與樣式 |
+| Axios | API 請求 |
+| Socket.IO Client | 即時通訊 |
+| Mock.js、Vitest | 模擬資料與測試 |
 
-## Type Support for `.vue` Imports in TS
+## 本機啟動
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+需求為 Node.js `^22.18.0 || >=24.12.0` 與 npm。
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
+git clone https://github.com/JIA-YU-LIOU/vue3-ts_medicine_system.git
+cd vue3-ts_medicine_system
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+依終端機顯示的網址開啟網站。Vite 已設定使用 `src/mock` 的模擬資料，部分功能可能需要對應的後端服務。
 
-```sh
-npm run build
+## 測試登入與支付
+
+登入時請使用專案維護者提供的測試手機號碼與密碼。支付寶測試請使用沙箱帳號及沙箱支付密碼。
+
+## 常用指令
+
+| 指令 | 用途 |
+| --- | --- |
+| `npm run dev` | 啟動開發伺服器 |
+| `npm run build` | 型別檢查並建置 |
+| `npm run preview` | 預覽建置結果 |
+| `npm run type-check` | 執行型別檢查 |
+| `npm run test` | 執行 Vitest |
+| `npm run lint` | 檢查並自動修正程式碼 |
+| `npm run format` | 格式化原始碼 |
+
+## 專案結構
+
+```text
+src/
+├── icons/     # SVG 圖示
+├── mock/      # 模擬 API
+├── router/    # 路由與登入守衛
+├── stores/    # Pinia 狀態
+├── types/     # TypeScript 型別
+└── views/     # 各功能頁面
 ```
 
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+本專案供作品展示與開發學習使用。
